@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand primary: #64AAB9 — soft seafoam teal */
+  --color-brand-50: #f1f7f9;
+  --color-brand-100: #dcecf0;
+  --color-brand-200: #bcdce3;
+  --color-brand-300: #8fc3ce;
+  --color-brand-400: #64aab9;
+  --color-brand-500: #4994a6;
+  --color-brand-600: #3a7a8b;
+  --color-brand-700: #336372;
+  --color-brand-800: #305360;
+  --color-brand-900: #2b4651;
+  --color-brand-950: #182b34;
+
+  --color-ink: #0e1f24;
+  --color-ink-soft: #14262c;
+  --color-cream: #f6f4ef;
+
+  --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@keyframes shine {
+  0%   { transform: translateX(-120%) skewX(-12deg); }
+  100% { transform: translateX(220%)  skewX(-12deg); }
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%);
+  transform: translateX(-120%) skewX(-12deg);
+  pointer-events: none;
+}
+.shine:hover::after {
+  animation: shine 1s ease-out;
+}
+
+@keyframes float-bubble {
+  0%   { transform: translateY(0) scale(1);   opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.7; }
+  100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+}
+.bubble {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(180,210,255,0.3) 60%, transparent 70%);
+  box-shadow: inset 0 0 8px rgba(255,255,255,0.4);
+  animation: float-bubble linear infinite;
+  pointer-events: none;
+}
+
+@keyframes drive {
+  0%   { transform: translateX(-20%); }
+  100% { transform: translateX(120%); }
+}
+.drive { animation: drive 18s linear infinite; }

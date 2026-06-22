@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Competitive Analysis | The District Hand Car Wash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f4f0;
+    --paper-soft:#fffefa;
+    --ink:#1f1a16;
+    --ink-soft:#3a322c;
+    --muted:#7a6f66;
+    --hairline:#e6dfd5;
+    --terracotta:#c45d3e;
+    --terracotta-soft:#e8a08c;
+    --teal:#64aab9;
+    --teal-deep:#336372;
+    --teal-soft:#dcecf0;
+    --serif:"Instrument Serif", "Times New Roman", serif;
+    --sans:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{position:relative;min-height:100vh}
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.32;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  .page{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:64px 56px 96px}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-0.01em;line-height:1.15;margin:0}
+  h1{font-size:64px}
+  h2{font-size:40px;margin-top:0}
+  h3{font-size:28px}
+  h4{font-size:20px}
+  p{margin:0 0 1em}
+  a{color:var(--terracotta);text-decoration:none;border-bottom:1px solid currentColor}
+  a:hover{color:var(--ink)}
+  .meta-line{font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .badge{display:inline-block;padding:6px 12px;border:1px solid var(--terracotta);color:var(--terracotta);border-radius:999px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+  .pill{display:inline-block;padding:4px 10px;background:var(--paper-soft);border:1px solid var(--hairline);border-radius:999px;font-size:11px;letter-spacing:.06em;color:var(--ink-soft);margin:2px 4px 2px 0}
+  .hairline{height:1px;background:var(--hairline);margin:32px 0;border:0}
+  .cover{padding:24px 0 48px;border-bottom:1px solid var(--hairline);margin-bottom:48px}
+  .cover .badge{margin-bottom:24px}
+  .cover h1{margin-bottom:8px}
+  .cover .sub{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--ink-soft);margin:8px 0 0}
+  .cover .meta{display:flex;gap:32px;margin-top:36px;flex-wrap:wrap}
+  .cover .meta-block{flex:1;min-width:140px}
+  .cover .meta-block .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .cover .meta-block .val{font-family:var(--serif);font-size:22px;color:var(--ink)}
+
+  .section{margin-bottom:64px}
+  .section-head{display:flex;align-items:baseline;gap:24px;margin-bottom:24px}
+  .section-num{font-family:var(--serif);font-size:88px;color:var(--terracotta-soft);line-height:.9}
+  .section-title{flex:1}
+  .section-title .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+  .card{background:var(--paper-soft);border:1px solid var(--hairline);border-left:4px solid var(--terracotta);border-radius:6px;padding:28px 28px 24px;margin:18px 0;transition:transform .2s ease,box-shadow .2s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 12px 32px -16px rgba(0,0,0,.18)}
+  .card.teal{border-left-color:var(--teal)}
+  .card.deep{border-left-color:var(--teal-deep)}
+  .card .name{font-family:var(--serif);font-size:30px;margin:0 0 4px}
+  .card .url{display:inline-block;font-size:13px;color:var(--terracotta);border-bottom:1px solid var(--terracotta);margin:0 0 14px;font-weight:500;letter-spacing:.02em}
+  .card .url:hover{color:var(--ink);border-bottom-color:var(--ink)}
+  .card .swatches{display:flex;gap:6px;margin:10px 0 16px}
+  .swatch{width:22px;height:22px;border-radius:6px;border:1px solid rgba(0,0,0,.08)}
+  .card .row{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;margin:6px 0;font-size:13.5px}
+  .card .row .k{color:var(--muted);text-transform:uppercase;font-size:10.5px;letter-spacing:.14em;padding-top:3px}
+  .card .row .v{color:var(--ink-soft)}
+  .card .strengths,.card .weaknesses{margin-top:14px}
+  .card .strengths .k,.card .weaknesses .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .card .strengths ul,.card .weaknesses ul{margin:0;padding-left:18px}
+  .card .strengths li,.card .weaknesses li{margin:3px 0;font-size:13.5px;color:var(--ink-soft)}
+  .score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--hairline)}
+  .score{font-size:11px}
+  .score .k{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:10px}
+  .score .v{font-family:var(--serif);font-size:22px;color:var(--ink)}
+  .score .v .of{font-size:12px;color:var(--muted)}
+  .total-badge{display:inline-block;padding:8px 16px;background:var(--teal-soft);color:var(--teal-deep);border-radius:999px;font-weight:600;font-size:14px;margin-top:12px;letter-spacing:.04em}
+
+  table.compare{width:100%;border-collapse:collapse;margin:24px 0;font-size:13px;background:var(--paper-soft);border:1px solid var(--hairline);border-radius:6px;overflow:hidden}
+  table.compare th,table.compare td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--hairline)}
+  table.compare th{background:var(--paper);font-family:var(--serif);font-size:14px;color:var(--ink);font-weight:400;letter-spacing:.02em}
+  table.compare th:first-child,table.compare td:first-child{text-align:left;font-weight:500;color:var(--ink)}
+  table.compare tbody tr:last-child td{border-bottom:0}
+  table.compare td.total{font-family:var(--serif);font-size:16px;color:var(--terracotta)}
+
+  .pattern{display:flex;gap:20px;padding:20px;background:var(--paper-soft);border:1px solid var(--hairline);border-radius:6px;margin:14px 0}
+  .pattern .num{font-family:var(--serif);font-size:48px;color:var(--terracotta);line-height:.9;flex-shrink:0;width:60px;text-align:center}
+  .pattern .body h4{margin-bottom:6px}
+  .pattern .body p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+  .seo-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .seo-col{background:var(--paper-soft);border:1px solid var(--hairline);border-radius:6px;padding:18px}
+  .seo-col h4{margin-bottom:10px;font-size:18px}
+  .seo-col ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-soft)}
+  .seo-col li{margin:5px 0}
+  .seo-col code{background:var(--paper);padding:1px 6px;border-radius:3px;font-size:12px;color:var(--terracotta)}
+
+  .reco-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .reco{background:var(--paper-soft);border:1px solid var(--hairline);border-left:3px solid var(--teal);border-radius:6px;padding:18px}
+  .reco h4{font-size:17px;margin-bottom:6px}
+  .reco p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+
+  .summary{background:var(--paper-soft);border:1px solid var(--hairline);border-radius:6px;padding:28px;font-size:16px;line-height:1.7;color:var(--ink-soft)}
+  .summary strong{color:var(--ink);font-weight:600}
+
+  .credit-foot{margin-top:80px;padding-top:24px;border-top:1px solid var(--hairline);text-align:center}
+  .confidential{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .chatbot-credit{font-size:13px;letter-spacing:.06em;color:var(--ink-soft)}
+  .chatbot-credit a{color:var(--terracotta);font-weight:600;border-bottom:1px solid var(--terracotta);text-decoration:none}
+
+  .flow-connector{display:block;height:32px;width:2px;background:repeating-linear-gradient(to bottom,var(--terracotta-soft) 0,var(--terracotta-soft) 4px,transparent 4px,transparent 8px);margin:0 auto}
+
+  @media (max-width:720px){
+    .page{padding:40px 22px 64px}
+    h1{font-size:44px}
+    h2{font-size:30px}
+    .section-num{font-size:60px}
+    .card .row{grid-template-columns:1fr}
+    .card .row .k{padding-top:8px}
+    .score-grid{grid-template-columns:repeat(2,1fr)}
+    .seo-cols,.reco-grid{grid-template-columns:1fr}
+    table.compare{font-size:12px}
+    table.compare th,table.compare td{padding:7px 8px}
+  }
+
+  @media print{
+    body::before{display:none}
+    body{background:#fff;color:#000}
+    .page{padding:36px 32px;max-width:none}
+    .card,.summary,.pattern,.seo-col,.reco{break-inside:avoid;box-shadow:none!important}
+    a{color:var(--terracotta)!important;text-decoration:none}
+    h2{break-after:avoid}
+    .section{break-inside:avoid-page}
+    .card:hover{transform:none}
+  }
+  @page{size:A4;margin:14mm 12mm}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- COVER -->
+  <header class="cover">
+    <span class="badge">Competitive Analysis</span>
+    <h1>The District<br>Hand Car Wash</h1>
+    <p class="sub">Houston, TX premium hand-wash market — top-5 audit, patterns, and design direction</p>
+    <div class="meta">
+      <div class="meta-block"><div class="label">Prepared for</div><div class="val">The District</div></div>
+      <div class="meta-block"><div class="label">Date</div><div class="val">June 22, 2026</div></div>
+      <div class="meta-block"><div class="label">Market</div><div class="val">Houston, TX</div></div>
+      <div class="meta-block"><div class="label">Competitors audited</div><div class="val">5 of 10</div></div>
+    </div>
+  </header>
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <div class="section-title">
+        <div class="eyebrow">Executive Summary</div>
+        <h2>The opening, in one paragraph</h2>
+      </div>
+    </div>
+    <div class="summary">
+      Houston's premium hand-wash market is dense but visually templated. The category leader (<strong>The Wash Houston</strong>) wins not on wash quality but on <strong>hospitality framing</strong> — a luxury lounge, named methods, and specific proof numbers. Most competitors hide pricing, lean on vague superlatives, and show zero owner or process story. The District enters with three assets the field doesn't have: a <strong>distinctive seafoam-teal palette</strong> in a market dominated by dark luxury and monochrome, <strong>real client photography</strong> already shot, and the freedom to pick an opening posture before any competitor can react. The recommendation: lean into <em>specificity, hospitality, and visible pricing</em> from day one, and stake a Houston neighborhood as home turf.
+    </div>
+  </section>
+
+  <!-- COMPETITOR PROFILES -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <div class="section-title">
+        <div class="eyebrow">Top 5 Competitor Profiles</div>
+        <h2>Who's actually winning, and why</h2>
+      </div>
+    </div>
+
+    <!-- 1. The Wash Houston -->
+    <article class="card">
+      <h3 class="name">The Wash Houston</h3>
+      <a class="url" href="https://www.thewashhouston.com/" target="_blank" rel="noopener">thewashhouston.com</a>
+      <div class="swatches" title="Brand palette">
+        <span class="swatch" style="background:#1a1a1a"></span>
+        <span class="swatch" style="background:#c9a45e"></span>
+        <span class="swatch" style="background:#f5f1ea"></span>
+        <span class="swatch" style="background:#fff"></span>
+      </div>
+      <div class="row"><div class="k">Headline</div><div class="v">"Premium Hand Car Wash &amp; Auto Detailing. From daily drivers to exotics, every car gets the same respect."</div></div>
+      <div class="row"><div class="k">Primary CTA</div><div class="v">Book Now</div></div>
+      <div class="row"><div class="k">Pricing</div><div class="v">Express $40 (20m) → Executive $60 (30m) → Executive Detail $349 (4–5h)</div></div>
+      <div class="row"><div class="k">Location</div><div class="v">4733 Richmond Ave, near Galleria</div></div>
+      <div class="strengths"><div class="k">Strengths</div><ul>
+        <li>Names the method ("two-bucket"), the process ("5-step"), the proof ("5.0 on Google, 200+ reviews")</li>
+        <li>Hospitality angle: luxury lounge, WiFi, refreshments, window-to-bay visibility</li>
+        <li>Tiered pricing visible from homepage with anchor + default tier</li>
+        <li>Gold-on-dark palette signals luxury without screaming</li>
+      </ul></div>
+      <div class="weaknesses"><div class="k">Weaknesses</div><ul>
+        <li>No founder or story; brand feels operator-anonymous</li>
+        <li>Galleria-adjacent geography is crowded — they pay for that visibility</li>
+      </ul></div>
+      <div class="score-grid">
+        <div class="score"><div class="k">Search</div><div class="v">9<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Reviews</div><div class="v">9<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Visual</div><div class="v">9<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Mobile</div><div class="v">8<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Content</div><div class="v">9<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Proof</div><div class="v">9<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">CTA</div><div class="v">9<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Speed</div><div class="v">8<span class="of">/10</span></div></div>
+      </div>
+      <span class="total-badge">Total 70 / 80 — category leader</span>
+    </article>
+
+    <!-- 2. Eagle Hand Carwash & Detail -->
+    <article class="card teal">
+      <h3 class="name">Eagle Hand Carwash &amp; Detail</h3>
+      <a class="url" href="https://www.eaglehandcarwash.com/" target="_blank" rel="noopener">eaglehandcarwash.com</a>
+      <div class="swatches">
+        <span class="swatch" style="background:#000"></span>
+        <span class="swatch" style="background:#fff"></span>
+        <span class="swatch" style="background:#9c9c9c"></span>
+        <span class="swatch" style="background:#c9a45e"></span>
+      </div>
+      <div class="row"><div class="k">Headline</div><div class="v">"Eagle Hand Carwash &amp; Detail | Experience Premium Car Care Today"</div></div>
+      <div class="row"><div class="k">Tagline</div><div class="v">"Because it's more than a car… it's you." (strongest emotional hook in the set)</div></div>
+      <div class="row"><div class="k">Primary CTA</div><div class="v">Book Appointment</div></div>
+      <div class="row"><div class="k">Location</div><div class="v">Houston Heights</div></div>
+      <div class="strengths"><div class="k">Strengths</div><ul>
+        <li>Award stack: Houston Chronicle Best of the Best, Google 5-star, HtownBest, ThreeBestRated 5-star</li>
+        <li>Sister "Eagle Garage" extends LTV into minor collision work</li>
+        <li>Owns the Houston Heights neighborhood association</li>
+      </ul></div>
+      <div class="weaknesses"><div class="k">Weaknesses</div><ul>
+        <li>No pricing on homepage — forces extra click and bleeds qualified leads</li>
+        <li>Visual identity is generic black/white; no signature element</li>
+      </ul></div>
+      <div class="score-grid">
+        <div class="score"><div class="k">Search</div><div class="v">9<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Reviews</div><div class="v">9<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Visual</div><div class="v">7<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Mobile</div><div class="v">7<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Content</div><div class="v">7<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Proof</div><div class="v">9<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">CTA</div><div class="v">8<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Speed</div><div class="v">8<span class="of">/10</span></div></div>
+      </div>
+      <span class="total-badge">Total 64 / 80 — strong contender</span>
+    </article>
+
+    <!-- 3. Mango Hand Car Wash -->
+    <article class="card">
+      <h3 class="name">Mango Hand Car Wash</h3>
+      <a class="url" href="https://mangohandcarwash.com/" target="_blank" rel="noopener">mangohandcarwash.com</a>
+      <div class="swatches">
+        <span class="swatch" style="background:#f0871d"></span>
+        <span class="swatch" style="background:#fff"></span>
+        <span class="swatch" style="background:#222"></span>
+        <span class="swatch" style="background:#ffd24a"></span>
+      </div>
+      <div class="row"><div class="k">Headline</div><div class="v">"The Best Hand Carwash and Car Detailing in Houston, TX" (SEO-stuffed H1)</div></div>
+      <div class="row"><div class="k">Differentiator</div><div class="v">"No Appointments Required — Stop By Today" — only walk-in friendly premium operator</div></div>
+      <div class="row"><div class="k">Pricing</div><div class="v">Promotions visible ($99 Interior+Exterior, $449 10-yr Ceramic); rate card hidden</div></div>
+      <div class="row"><div class="k">Location</div><div class="v">6166 Westheimer Rd</div></div>
+      <div class="strengths"><div class="k">Strengths</div><ul>
+        <li>Aggressively owns the "best hand car wash Houston" SEO query</li>
+        <li>Walk-in friendly positioning differentiates from booking-only competitors</li>
+        <li>Promo pricing creates urgency on homepage</li>
+      </ul></div>
+      <div class="weaknesses"><div class="k">Weaknesses</div><ul>
+        <li>"Book Now" appears 7+ times on homepage — feels desperate, not confident</li>
+        <li>No on-page social proof; reviews are link-only</li>
+        <li>Generic visual identity despite fruit-forward brand name</li>
+      </ul></div>
+      <div class="score-grid">
+        <div class="score"><div class="k">Search</div><div class="v">10<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Reviews</div><div class="v">7<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Visual</div><div class="v">6<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Mobile</div><div class="v">7<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Content</div><div class="v">8<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Proof</div><div class="v">6<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">CTA</div><div class="v">8<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Speed</div><div class="v">7<span class="of">/10</span></div></div>
+      </div>
+      <span class="total-badge">Total 59 / 80</span>
+    </article>
+
+    <!-- 4. D'Luxe Carwash & Detail -->
+    <article class="card deep">
+      <h3 class="name">D'Luxe Carwash &amp; Detail</h3>
+      <a class="url" href="https://www.dluxehandcarwash.com/" target="_blank" rel="noopener">dluxehandcarwash.com</a>
+      <div class="swatches">
+        <span class="swatch" style="background:#0a0a0a"></span>
+        <span class="swatch" style="background:#bfa46a"></span>
+        <span class="swatch" style="background:#fff"></span>
+        <span class="swatch" style="background:#2a2a2a"></span>
+      </div>
+      <div class="row"><div class="k">Headline</div><div class="v">"Premium Car Detailing Services. We give your vehicle the level of detailing it deserves."</div></div>
+      <div class="row"><div class="k">Primary CTA</div><div class="v">Book Now</div></div>
+      <div class="row"><div class="k">Pricing</div><div class="v">Most transparent in set. Basic Plus $34.99 → Executive $299.99 + 3-tier paint correction ($289 / $349 / $475)</div></div>
+      <div class="row"><div class="k">Founded</div><div class="v">2018 (rebranded from Brio Hand Carwash)</div></div>
+      <div class="strengths"><div class="k">Strengths</div><ul>
+        <li>Best-in-class pricing transparency — qualifies leads before the booking page</li>
+        <li>Adjacent revenue: PPF, window tint, mobile carwash, ceramic coating</li>
+        <li>Luxury-vehicle photography sets aspirational tone</li>
+      </ul></div>
+      <div class="weaknesses"><div class="k">Weaknesses</div><ul>
+        <li>Zero on-page social proof — critical gap for a "premium" claim</li>
+        <li>Visual identity reads luxury-template, not original</li>
+      </ul></div>
+      <div class="score-grid">
+        <div class="score"><div class="k">Search</div><div class="v">8<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Reviews</div><div class="v">5<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Visual</div><div class="v">7<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Mobile</div><div class="v">7<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Content</div><div class="v">8<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Proof</div><div class="v">4<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">CTA</div><div class="v">7<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Speed</div><div class="v">7<span class="of">/10</span></div></div>
+      </div>
+      <span class="total-badge">Total 53 / 80</span>
+    </article>
+
+    <!-- 5. Royal Hands Car Wash -->
+    <article class="card">
+      <h3 class="name">Royal Hands Car Wash</h3>
+      <a class="url" href="https://royalhandscarwash.com/" target="_blank" rel="noopener">royalhandscarwash.com</a>
+      <div class="swatches">
+        <span class="swatch" style="background:#1b2942"></span>
+        <span class="swatch" style="background:#c4a062"></span>
+        <span class="swatch" style="background:#fff"></span>
+        <span class="swatch" style="background:#7d6332"></span>
+      </div>
+      <div class="row"><div class="k">Headline</div><div class="v">"Royal Hands — Houston's Best Hand Car Wash. Premium car detailing in Montrose and River Oaks."</div></div>
+      <div class="row"><div class="k">Primary CTA</div><div class="v">Call Now (only competitor leading with a phone CTA)</div></div>
+      <div class="row"><div class="k">Pricing</div><div class="v">Size-tiered (Sedan/SUV/XL SUV). Express $35.99–$94.99 → Executive $399.99–$589.99</div></div>
+      <div class="row"><div class="k">Location</div><div class="v">Montrose / River Oaks</div></div>
+      <div class="strengths"><div class="k">Strengths</div><ul>
+        <li>Owns two affluent Houston neighborhoods as brand turf</li>
+        <li>Size-based pricing matrix is the most granular in the set</li>
+        <li>"7+ Years of Experience" claim grounds the operation</li>
+      </ul></div>
+      <div class="weaknesses"><div class="k">Weaknesses</div><ul>
+        <li>Vanity numbers all suspiciously "7K+ / 7K+ / 7+" — reads templated, not real</li>
+        <li>Weakest visual identity in the set; service icons instead of photography</li>
+        <li>Phone-first CTA suggests older demo; misses younger booking-online buyer</li>
+      </ul></div>
+      <div class="score-grid">
+        <div class="score"><div class="k">Search</div><div class="v">8<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Reviews</div><div class="v">7<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Visual</div><div class="v">5<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Mobile</div><div class="v">6<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Content</div><div class="v">7<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Proof</div><div class="v">7<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">CTA</div><div class="v">6<span class="of">/10</span></div></div>
+        <div class="score"><div class="k">Speed</div><div class="v">7<span class="of">/10</span></div></div>
+      </div>
+      <span class="total-badge">Total 53 / 80</span>
+    </article>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <div class="section-title">
+        <div class="eyebrow">Side-by-side</div>
+        <h2>Comparison table</h2>
+      </div>
+    </div>
+    <table class="compare">
+      <thead>
+        <tr>
+          <th>Competitor</th>
+          <th>Search</th>
+          <th>Reviews</th>
+          <th>Visual</th>
+          <th>Mobile</th>
+          <th>Content</th>
+          <th>Proof</th>
+          <th>CTA</th>
+          <th>Speed</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>The Wash Houston</td><td>9</td><td>9</td><td>9</td><td>8</td><td>9</td><td>9</td><td>9</td><td>8</td><td class="total">70</td></tr>
+        <tr><td>Eagle Hand Carwash</td><td>9</td><td>9</td><td>7</td><td>7</td><td>7</td><td>9</td><td>8</td><td>8</td><td class="total">64</td></tr>
+        <tr><td>Mango Hand Car Wash</td><td>10</td><td>7</td><td>6</td><td>7</td><td>8</td><td>6</td><td>8</td><td>7</td><td class="total">59</td></tr>
+        <tr><td>D'Luxe Carwash</td><td>8</td><td>5</td><td>7</td><td>7</td><td>8</td><td>4</td><td>7</td><td>7</td><td class="total">53</td></tr>
+        <tr><td>Royal Hands</td><td>8</td><td>7</td><td>5</td><td>6</td><td>7</td><td>7</td><td>6</td><td>7</td><td class="total">53</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SEO LANDSCAPE -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">04</div>
+      <div class="section-title">
+        <div class="eyebrow">Search landscape</div>
+        <h2>Where the keywords actually live</h2>
+      </div>
+    </div>
+    <div class="seo-cols">
+      <div class="seo-col">
+        <h4>Crowded queries</h4>
+        <ul>
+          <li><code>hand car wash houston</code> — Mango owns it via H1</li>
+          <li><code>best hand car wash houston</code> — Mango + Best Hand Car Wash 2</li>
+          <li><code>car detailing houston</code> — D'Luxe, Wash Houston, Royal</li>
+          <li><code>ceramic coating houston</code> — convertible but contested</li>
+        </ul>
+      </div>
+      <div class="seo-col">
+        <h4>Opportunity queries</h4>
+        <ul>
+          <li><code>hand car wash near me</code> — neighborhood-specific pages win</li>
+          <li><code>[neighborhood] hand car wash</code> — pick The District's neighborhood and own it</li>
+          <li><code>paint protection film houston</code> — only D'Luxe is targeting</li>
+          <li><code>mobile detailing houston</code> — only sh wash + D'Luxe</li>
+        </ul>
+      </div>
+    </div>
+    <h4 style="margin-top:32px;margin-bottom:12px">Content gaps to exploit</h4>
+    <span class="pill">Owner story</span>
+    <span class="pill">Before / after gallery</span>
+    <span class="pill">Process video</span>
+    <span class="pill">Neighborhood specificity</span>
+    <span class="pill">Membership program</span>
+    <p style="margin-top:12px;color:var(--ink-soft);font-size:14px">No top-5 competitor leads with an owner photo or origin story. None has a homepage video of the actual wash in progress. The District's existing photo library plus a single owner photo would close two gaps at once.</p>
+  </section>
+
+  <!-- PATTERNS OF THE TOP 10% -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">05</div>
+      <div class="section-title">
+        <div class="eyebrow">The pattern</div>
+        <h2>What the top 10% actually do</h2>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="num">01</div>
+      <div class="body">
+        <h4>Specificity beats superlatives.</h4>
+        <p>"Two-bucket method," "5-step process," "ceramic certified," "manufacturer warranty" beat "premium service" or "best in Houston." If a sentence could appear on a competitor's site, it shouldn't appear on yours.</p>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="num">02</div>
+      <div class="body">
+        <h4>Hospitality is the differentiator. Not the wash.</h4>
+        <p>Wash quality is table stakes. The Wash Houston wins by making the wait an experience: lounge, WiFi, refreshments, window-to-bay visibility. This is the single largest underclaimed lever in the Houston market.</p>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="num">03</div>
+      <div class="body">
+        <h4>Real numbers as proof.</h4>
+        <p>"5.0 on Google, 200+ reviews," "since 2018," "Houston Chronicle Best of the Best" build trust in a way "experienced professionals" cannot. Avoid suspicious round numbers (Royal's "7K / 7K / 7K / 7+" is the warning sign).</p>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="num">04</div>
+      <div class="body">
+        <h4>Pricing transparency qualifies; it doesn't kill sales.</h4>
+        <p>D'Luxe shows the full rate card. Mango hides it. Eagle shows nothing. Transparent operators lose tire-kickers and gain qualified bookings. Show at minimum 3 anchor tiers from the homepage.</p>
+      </div>
+    </div>
+
+    <div class="pattern">
+      <div class="num">05</div>
+      <div class="body">
+        <h4>The membership hook is underclaimed.</h4>
+        <p>Royal and Eagle put membership in their top nav; the rest barely mention it. Monthly unlimited or quarterly detail is the only path to recurring revenue in this niche. The District has none yet — first-mover advantage is still on the table.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOMMENDED DESIGN DIRECTION -->
+  <section class="section">
+    <div class="section-head">
+      <div class="section-num">06</div>
+      <div class="section-title">
+        <div class="eyebrow">Direction</div>
+        <h2>Recommended design direction</h2>
+      </div>
+    </div>
+    <div class="reco-grid">
+      <div class="reco">
+        <h4>Palette: keep the teal</h4>
+        <p>Seafoam &amp; deep teal on cream is distinct from competitors' dark-luxury (Wash, D'Luxe) and monochrome (Eagle). The District owns the "fresh water, clean car" visual space by default.</p>
+      </div>
+      <div class="reco">
+        <h4>Typography</h4>
+        <p>Manrope (display) + Inter (body) is the right pairing. Modern, friendly geometry. No competitor is using this combination — keep it.</p>
+      </div>
+      <div class="reco">
+        <h4>Homepage pricing</h4>
+        <p>Three tiers visible above the fold or one scroll down. Anchor high, default middle. Match D'Luxe's transparency without their reviews gap.</p>
+      </div>
+      <div class="reco">
+        <h4>Hospitality copy</h4>
+        <p>Add a "while you wait" section. Name the experience even before the lounge is fully built. Out-position Wash Houston on the lever they own.</p>
+      </div>
+      <div class="reco">
+        <h4>Owner story</h4>
+        <p>Real face, short paragraph, neighborhood mention. Zero top-5 competitors do this — instant differentiation.</p>
+      </div>
+      <div class="reco">
+        <h4>Membership in nav</h4>
+        <p>Add a "Membership" nav item even if the offer is "coming soon." Signals the recurring-revenue intent and starts an early-list capture.</p>
+      </div>
+      <div class="reco">
+        <h4>Real numbers as you earn</h4>
+        <p>Today: "Now serving Houston." 90 days: lead with Google rating + review count. 6 months: add a "best of" claim if earned. Never inflate.</p>
+      </div>
+      <div class="reco">
+        <h4>Process video</h4>
+        <p>A 15-second loop of the actual hand-wash &amp; bubble work on the homepage. Zero competitors have one. Use phone footage if needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="credit-foot">
+    <div class="confidential">Confidential — prepared exclusively for The District Hand Car Wash</div>
+    <div class="chatbot-credit">
+      Created by <a href="https://www.chatbotboy.ai/" target="_blank" rel="noopener">Chatbot Boy AI</a>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
