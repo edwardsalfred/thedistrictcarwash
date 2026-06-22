@@ -81,7 +81,7 @@ export function Hero() {
         loop
         playsInline
         preload="auto"
-        poster="/bmwingarage.webp"
+        poster="/hero-poster.webp"
         className="absolute inset-0 h-full w-full object-cover"
       >
         <source src="/hero-video.mp4" type="video/mp4" />
